@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="E-book prático para instalar um agente de atendimento no WhatsApp do seu pequeno negócio: responde, agenda e lembra o cliente, a qualquer hora." />
+<link rel="icon" href="data:," />
+<title>Agente de WhatsApp para Pequenos Negócios — E-book</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f7f4; --surface:#ffffff; --surface2:#eaf2ec;
+    --ink:#10231a; --muted:#4c6257; --line:#d8e4db;
+    --deep:#075e54; --deep2:#054c44; --cta:#e8590c; --cta-ink:#ffffff; --price:#075e54; --anchor:#c92a2a; --hero-bg:linear-gradient(165deg,#dff3e4 0%,#f4faf5 72%); --hero-ink:#10231a; --hero-muted:#3d5a4c; --green:#1faa55; --green-bright:#25d366;
+    --green-ink:#06301f; --accent:#ffb703; --accent-ink:#3a2a00;
+    --chat-bg:#e7dfd3; --bubble-in:#ffffff; --bubble-out:#d9fdd3; --chat-ink:#111b21;
+    --shadow:0 24px 60px rgba(7,42,32,.18);
+    --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a1511; --surface:#12211a; --surface2:#16281f;
+      --ink:#eef7f1; --muted:#a9c2b3; --line:#243b30;
+      --deep:#0b6e5f; --deep2:#075e54; --cta:#f76707; --cta-ink:#ffffff; --price:#25d366; --anchor:#ff8787; --hero-bg:linear-gradient(165deg,#0d2b22 0%,#0a1f19 72%); --hero-ink:#eef7f1; --hero-muted:#a9c2b3; --green:#25d366; --green-bright:#25d366;
+      --green-ink:#04240f; --accent:#ffb703;
+      --chat-bg:#0b141a; --bubble-in:#1f2c34; --bubble-out:#005c4b; --chat-ink:#e9edef;
+      --shadow:0 24px 60px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:17px; line-height:1.55;
+    padding-bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 76px);
+  }
+  @media (min-width:860px){ body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))} }
+  h1,h2,h3,.display{font-family:"Bricolage Grotesque","Public Sans",sans-serif;line-height:1.05;letter-spacing:-.01em}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    min-height:54px;padding:14px 26px;border-radius:999px;border:0;cursor:pointer;
+    background:var(--cta);color:var(--cta-ink);font:700 17px "Public Sans",sans-serif;
+    text-decoration:none;box-shadow:0 10px 26px rgba(232,89,12,.38);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(232,89,12,.46)}
+  .btn:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+  .btn small{font-weight:600;opacity:.75}
+
+  /* top bar */
+  .topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:60px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
+  .brand .dot{width:34px;height:34px;border-radius:10px;background:var(--deep);display:grid;place-items:center;flex:none}
+  .brand span small{display:block;font-weight:500;color:var(--muted);font-size:12.5px;line-height:1.2}
+  .topbar .btn{min-height:44px;padding:9px 18px;font-size:15px;box-shadow:none;white-space:nowrap;flex:none}
+  .brand span{white-space:nowrap}
+  @media (max-width:560px){
+    .brand{font-size:14px;gap:8px}
+    .brand .dot{width:30px;height:30px}
+    .brand span small{display:none}
+    .topbar .btn{padding:8px 14px;font-size:14px}
+  }
+
+  /* hero */
+  .hero{background:var(--hero-bg);color:var(--hero-ink);overflow:hidden;position:relative}
+  .hero::after{content:"";position:absolute;inset:auto -120px -220px auto;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(37,211,102,.28),transparent 65%);pointer-events:none}
+  .hero .wrap{display:grid;gap:40px;padding:38px 20px 56px;position:relative;z-index:1}
+  @media (min-width:900px){ .hero .wrap{grid-template-columns:1.08fr .92fr;align-items:center;padding:76px 20px 88px} }
+  .tag{display:inline-flex;align-items:center;gap:8px;background:rgba(37,211,102,.18);border:1px solid rgba(7,94,84,.35);color:var(--price);border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:600}
+  .tag i{width:8px;height:8px;border-radius:50%;background:var(--green-bright);flex:none}
+  .hero h1{font-size:clamp(38px,7.2vw,64px);font-weight:800;margin:20px 0 18px}
+  .hero h1 em{font-style:normal;color:var(--price)}
+  .hero .sub{font-size:clamp(17px,2.4vw,20px);color:var(--hero-muted);max-width:34em;margin:0 0 28px}
+  .hero .cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+  .price-note{font-size:15px;color:var(--hero-muted)}
+  .price-note b{color:var(--price);font-size:24px;font-family:"Bricolage Grotesque",sans-serif}
+  .price-note s{color:var(--anchor);font-weight:700;font-size:17px}
+  .hero-points{display:flex;flex-wrap:wrap;gap:10px 22px;margin:30px 0 0;padding:0;list-style:none;font-size:14.5px;color:var(--hero-muted);font-weight:600}
+  .hero-points li{display:flex;gap:8px;align-items:center}
+  .check{width:20px;height:20px;border-radius:50%;background:var(--green-bright);color:#04240f;display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}
+
+  /* phone */
+  .phone{width:min(360px,100%);margin:0 auto;background:#0b141a;border-radius:38px;padding:12px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.14)}
+  .screen{background:var(--chat-bg);border-radius:28px;overflow:hidden;display:flex;flex-direction:column;min-height:520px}
+  .chat-head{background:#075e54;color:#fff;display:flex;align-items:center;gap:11px;padding:13px 16px}
+  @media (prefers-color-scheme: dark){ .chat-head{background:#1f2c34} }
+  .avatar{width:40px;height:40px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;flex:none}
+  .chat-head b{display:block;font-size:15.5px;line-height:1.2}
+  .chat-head span{font-size:12.5px;opacity:.85}
+  .chat-body{flex:1;padding:18px 14px 8px;display:flex;flex-direction:column;gap:9px}
+  .day{align-self:center;background:var(--surface);color:var(--muted);font-size:11.5px;font-weight:600;border-radius:8px;padding:4px 10px;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+  .msg{max-width:84%;padding:9px 12px 6px;border-radius:10px;font-size:14.5px;line-height:1.42;color:var(--chat-ink);box-shadow:0 1px 2px rgba(0,0,0,.14);opacity:0;transform:translateY(8px);transition:opacity .35s ease,transform .35s ease}
+  .msg.show{opacity:1;transform:none}
+  .msg.in{align-self:flex-start;background:var(--bubble-in);border-top-left-radius:2px}
+  .msg.out{align-self:flex-end;background:var(--bubble-out);border-top-right-radius:2px}
+  .msg time{display:block;text-align:right;font-size:10.5px;opacity:.55;margin-top:3px}
+  .msg .ticks{color:#53bdeb;letter-spacing:-2px}
+  .typing{align-self:flex-start;background:var(--bubble-in);border-radius:10px;border-top-left-radius:2px;padding:12px 14px;display:none;gap:5px;box-shadow:0 1px 2px rgba(0,0,0,.14)}
+  .typing.on{display:flex}
+  .typing i{width:7px;height:7px;border-radius:50%;background:#8696a0;animation:blink 1s infinite}
+  .typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+  @keyframes blink{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-2px)}}
+  .chat-foot{padding:10px 12px 14px}
+  .chat-input{background:var(--bubble-in);color:var(--muted);border-radius:999px;padding:11px 16px;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+  .chat-input b{width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:14px;flex:none}
+  .phone-caption{text-align:center;color:var(--hero-muted);font-size:14px;margin:16px auto 0;max-width:340px}
+  .phone-caption b{color:var(--hero-ink)}
+
+  section{padding:64px 0;scroll-margin-top:72px}
+  @media (min-width:900px){ section{padding:88px 0} }
+  .kicker{font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin:0 0 12px}
+  h2{font-size:clamp(30px,5vw,44px);font-weight:800;margin:0 0 16px;max-width:18em}
+  .lead{color:var(--muted);font-size:18px;max-width:42em;margin:0}
+
+  /* pain */
+  .pain-grid{display:grid;gap:16px;margin-top:40px}
+  @media (min-width:820px){ .pain-grid{grid-template-columns:repeat(3,1fr)} }
+  .pain{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .pain .time{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:30px;color:var(--green)}
+  .pain h3{font-size:20px;margin:10px 0 8px}
+  .pain p{margin:0;color:var(--muted);font-size:15.5px}
+
+  /* niches */
+  .niches{background:var(--surface2)}
+  .tabs{display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 26px}
+  .tab{min-height:48px;padding:11px 22px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:600 16px "Public Sans",sans-serif;cursor:pointer}
+  .tab[aria-selected="true"]{background:var(--deep);color:#fff;border-color:var(--deep)}
+  .niche-panel{display:grid;gap:22px;align-items:start}
+  @media (min-width:900px){ .niche-panel{grid-template-columns:1fr 1fr} }
+  .mini-chat{background:var(--chat-bg);border-radius:var(--radius);padding:20px 16px;display:flex;flex-direction:column;gap:9px;min-height:300px}
+  .mini-chat .msg{opacity:1;transform:none}
+  .ficha{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .ficha h3{font-size:21px;margin:0 0 6px}
+  .ficha>p{color:var(--muted);margin:0 0 18px;font-size:15.5px}
+  .ficha ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .ficha li{display:flex;gap:11px;align-items:flex-start;font-size:15.5px}
+  .ficha li b{flex:none;min-width:118px}
+  @media (max-width:520px){ .ficha li{flex-direction:column;gap:2px} .ficha li b{min-width:0} }
+
+  /* chapters */
+  .chapters{margin-top:40px;border-top:1px solid var(--line)}
+  .chapter{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:24px 4px;border-bottom:1px solid var(--line);align-items:start}
+  @media (min-width:820px){ .chapter{grid-template-columns:72px 1fr 1.2fr;align-items:center} }
+  .chapter .num{font-family:"Bricolage Grotesque",sans-serif;font-size:34px;font-weight:800;color:var(--green);line-height:1}
+  .chapter h3{font-size:21px;margin:0}
+  .chapter p{margin:6px 0 0;color:var(--muted);font-size:15.5px;grid-column:2}
+  @media (min-width:820px){ .chapter p{margin:0;grid-column:auto} }
+  .bonus{margin-top:34px;background:var(--deep);color:#eaf7ef;border-radius:var(--radius);padding:30px;display:grid;gap:20px}
+  @media (min-width:820px){ .bonus{grid-template-columns:1fr 1.4fr;align-items:center;padding:38px} }
+  .bonus h3{font-size:26px;margin:0}
+  .bonus ul{list-style:none;margin:0;padding:0;display:grid;gap:13px}
+  .bonus li{display:flex;gap:11px;align-items:flex-start;font-size:16px}
+  .bonus .check{margin-top:2px}
+
+  /* who */
+  .who-grid{display:grid;gap:16px;margin-top:40px}
+  @media (min-width:820px){ .who-grid{grid-template-columns:1fr 1fr} }
+  .who{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  .who h3{font-size:22px;margin:0 0 18px}
+  .who ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+  .who li{display:flex;gap:11px;align-items:flex-start;font-size:16px}
+  .who .mark{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;flex:none;margin-top:2px}
+  .who .yes{background:var(--green-bright);color:#04240f}
+  .who .no{background:var(--surface2);color:var(--muted);border:1px solid var(--line)}
+
+  /* offer */
+  .offer{background:var(--surface2);color:var(--ink)}
+  .offer .kicker{color:var(--green)}
+  .offer-grid{display:grid;gap:36px;margin-top:14px;align-items:center}
+  @media (min-width:900px){ .offer-grid{grid-template-columns:1.05fr .95fr} }
+  .offer .lead{color:var(--muted)}
+  .includes{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:14px}
+  .includes li{display:flex;gap:12px;align-items:flex-start;font-size:16.5px}
+  .includes .check{margin-top:3px}
+  .price-card{background:var(--surface);color:var(--ink);border:2px solid var(--green-bright);border-radius:26px;padding:34px 30px;box-shadow:var(--shadow);text-align:center}
+  .price-card .from{color:var(--muted);font-size:15px}
+  .price-card .from s{font-weight:800;color:var(--anchor);font-size:19px}
+  .price{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:68px;line-height:1;margin:8px 0 4px;color:var(--price)}
+  .price sup{font-size:26px;vertical-align:super}
+  .price-card .once{color:var(--muted);font-size:15px;margin-bottom:24px}
+  .price-card .btn{width:100%}
+  .price-card .fine{font-size:13.5px;color:var(--muted);margin:18px 0 0;line-height:1.5}
+  .guarantee{display:flex;gap:14px;align-items:center;text-align:left;background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:20px}
+  .guarantee .seal{width:54px;height:54px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;text-align:center;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;line-height:1;flex:none}
+  .guarantee .seal b{font-size:19px;display:block}
+  .guarantee .seal span{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+  .guarantee p{margin:0;font-size:14.5px;color:var(--muted)}
+  .guarantee p b{color:var(--ink)}
+  .cta-row-center{text-align:center;margin-top:40px}
+  .cta-row-center p{color:var(--muted);font-size:14.5px;margin:12px 0 0}
+  .cover{width:150px;margin:0 auto 22px;aspect-ratio:3/4.1;border-radius:6px 14px 14px 6px;background:linear-gradient(150deg,#128c4b,#075e54);color:#fff;padding:18px 16px;text-align:left;box-shadow:10px 14px 30px rgba(0,0,0,.28);display:flex;flex-direction:column;transform:rotate(-3deg)}
+  .cover small{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+  .cover b{font-family:"Bricolage Grotesque",sans-serif;font-size:21px;line-height:1.12;margin-top:8px}
+  .cover span{margin-top:auto;font-size:11.5px;opacity:.9;line-height:1.35}
+
+  /* faq */
+  .faq{max-width:800px;margin-top:36px}
+  details{border-bottom:1px solid var(--line)}
+  summary{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;font-weight:600;font-size:17.5px;padding:14px 2px;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-family:"Bricolage Grotesque",sans-serif;font-size:26px;color:var(--green);flex:none;line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{margin:0 2px 20px;color:var(--muted);max-width:44em}
+
+  .final{text-align:center}
+  .final h2{margin-left:auto;margin-right:auto}
+  .final .lead{margin:0 auto 30px}
+  footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);font-size:14px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+
+  /* sticky mobile CTA */
+  .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:50;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 16px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .sticky-cta .row{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:14px}
+  .sticky-cta .p{line-height:1.15}
+  .sticky-cta .p s{color:var(--anchor);font-weight:700;font-size:13px;display:block}
+  .sticky-cta .p b{font-family:"Bricolage Grotesque",sans-serif;font-size:24px;color:var(--price)}
+  .sticky-cta .btn{flex:1;min-height:52px}
+  @media (min-width:860px){ .sticky-cta{display:none} }
+
+  dialog{border:0;border-radius:22px;padding:0;max-width:min(440px,calc(100vw - 36px));background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+  dialog::backdrop{background:rgba(4,20,14,.62)}
+  .dialog-body{padding:32px 28px;text-align:center}
+  .dialog-body h3{font-size:25px;margin:0 0 12px}
+  .dialog-body p{color:var(--muted);margin:0 0 24px}
+  .dialog-body .btn{width:100%}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">
+      <span class="dot" aria-hidden="true">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5Z" fill="#25d366"/><path d="M8.5 10.5c.5 2.5 2.5 4.5 5 5l1.5-1.5 2.5 1c-.3 1.7-1.7 2.7-3.4 2.4-3.9-.7-7.1-3.9-7.8-7.8C6 7.9 7 6.5 8.7 6.2l1 2.5-1.2 1.8Z" fill="#072a20"/></svg>
+      </span>
+      <span>Agente de WhatsApp<small>para pequenos negócios</small></span>
+    </div>
+    <a class="btn" href="https://pay.hotmart.com/N109255187I" target="_top" rel="noopener noreferrer">Quero o e-book</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <span class="tag"><i></i> E-book prático · direto ao ponto</span>
+      <h1>Seu WhatsApp respondendo e agendando clientes. <em>Até de madrugada.</em></h1>
+      <p class="sub">Um guia passo a passo para instalar um atendente virtual no WhatsApp Business do seu negócio — ele responde preço, horário e disponibilidade, agenda o cliente e te avisa. Você só entra na conversa quando quiser.</p>
+      <div class="cta-row">
+        <a class="btn" href="https://pay.hotmart.com/N109255187I" target="_top" rel="noopener noreferrer">Quero instalar o meu</a>
+        <p class="price-note"><s>R$ 47,00</s><br><b>R$ 19,90</b> no lançamento</p>
+      </div>
+      <ul class="hero-points">
+        <li><span class="check">✓</span> Sem saber programar</li>
+        <li><span class="check">✓</span> Fichas prontas para copiar</li>
+        <li><span class="check">✓</span> Instalação tela a tela</li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="phone" role="img" aria-label="Simulação de conversa: cliente pergunta o preço do corte às 23h40 e o agente agenda para o dia seguinte.">
+        <div class="screen">
+          <div class="chat-head">
+            <span class="avatar">CF</span>
+            <div><b>Barbearia Corte Fino</b><span>online agora</span></div>
+          </div>
+          <div class="chat-body" id="heroChat">
+            <span class="day">HOJE</span>
+            <div class="msg in" data-delay="500">Opa, quanto tá o corte?<time>23:40</time></div>
+            <div class="msg out" data-delay="1500">Opa! O corte é R$ 35. Amanhã tenho horário às 9h, 11h e 15h. Qual fica melhor pra você?<time>23:40 <span class="ticks">✓✓</span></time></div>
+            <div class="msg in" data-delay="2900">11h pode ser 👍<time>23:41</time></div>
+            <div class="msg out" data-delay="3900">Fechado! Corte amanhã às 11h. Te mando um lembrete 1 hora antes. Qual seu nome?<time>23:41 <span class="ticks">✓✓</span></time></div>
+            <div class="typing" id="typing" aria-hidden="true"><i></i><i></i><i></i></div>
+          </div>
+          <div class="chat-foot"><div class="chat-input">Mensagem <b>➤</b></div></div>
+        </div>
+      </div>
+      <p class="phone-caption">23h40. O dono está dormindo. <b>O agente acabou de agendar um cliente.</b></p>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">O problema</p>
+    <h2>Cliente que não recebe resposta compra do concorrente</h2>
+    <p class="lead">A maioria dos pequenos negócios perde venda não por preço, mas por demora. Quem chama no WhatsApp quer resposta agora — e se você está atendendo, dirigindo ou dormindo, a conversa esfria.</p>
+    <div class="pain-grid">
+      <article class="pain">
+        <div class="time">21h15</div>
+        <h3>Você já fechou</h3>
+        <p>O cliente sai do trabalho, lembra que precisa agendar e chama no seu número. Ninguém responde. Ele chama o próximo da lista.</p>
+      </article>
+      <article class="pain">
+        <div class="time">10h30</div>
+        <h3>Você está atendendo</h3>
+        <p>Com a mão ocupada, o celular vibra sem parar: “quanto custa?”, “abre sábado?”, “tem horário hoje?”. Cada resposta atrasa o serviço e cansa você.</p>
+      </article>
+      <article class="pain">
+        <div class="time">07h00</div>
+        <h3>Você responde tarde</h3>
+        <p>De manhã você responde todo mundo de uma vez. Metade já resolveu em outro lugar — e o horário que ficou vazio não volta.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="niches">
+  <div class="wrap">
+    <p class="kicker">Como ele atende</p>
+    <h2>Um atendente treinado com as informações do seu negócio</h2>
+    <p class="lead">O agente lê uma ficha com seus preços, horários e regras — e responde como um atendente bem treinado. Veja como fica em três tipos de negócio:</p>
+
+    <div class="tabs" role="tablist" aria-label="Exemplos por tipo de negócio">
+      <button class="tab" role="tab" aria-selected="true" data-niche="barbearia">Barbearia</button>
+      <button class="tab" role="tab" aria-selected="false" data-niche="salao">Salão de beleza</button>
+      <button class="tab" role="tab" aria-selected="false" data-niche="loja">Loja</button>
+    </div>
+
+    <div class="niche-panel">
+      <div class="mini-chat" id="nicheChat" aria-live="polite"></div>
+      <div class="ficha">
+        <h3 id="fichaTitle"></h3>
+        <p id="fichaIntro"></p>
+        <ul id="fichaList"></ul>
+      </div>
+    </div>
+    <div class="cta-row-center">
+      <a class="btn" href="https://pay.hotmart.com/N109255187I" target="_top" rel="noopener noreferrer">Quero um agente assim no meu negócio</a>
+      <p>R$ 19,90 · garantia de 7 dias</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">Dentro do e-book</p>
+    <h2>Do zero ao agente funcionando, sem palavra difícil</h2>
+    <p class="lead">Nada de teoria de inteligência artificial. É o caminho prático: entender, instalar, ensinar o agente e testar antes de ligar para valer.</p>
+
+    <div class="chapters">
+      <article class="chapter"><div class="num">01</div><h3>O que é o agente (e o que ele não é)</h3><p>Como ele funciona por trás do seu número, o que o cliente vê e quando você assume a conversa.</p></article>
+      <article class="chapter"><div class="num">02</div><h3>Quanto custa de verdade</h3><p>Os custos reais da rota oficial: as respostas gratuitas da Meta, o valor por mensagem depois delas e a plataforma — sem surpresa no fim do mês.</p></article>
+      <article class="chapter"><div class="num">03</div><h3>Instalação tela a tela</h3><p>O passo a passo da conta da empresa ao número conectado, na rota oficial do WhatsApp Business — a segura, que não coloca seu número em risco.</p></article>
+      <article class="chapter"><div class="num">04</div><h3>A ficha que ensina o agente</h3><p>Como escrever preços, horários, serviços e regras para ele responder do seu jeito — e saber a hora de passar a conversa para você.</p></article>
+      <article class="chapter"><div class="num">05</div><h3>Testar antes de ligar</h3><p>As mensagens de teste que revelam erro antes do cliente ver, e como ajustar a ficha até responder certo.</p></article>
+      <article class="chapter"><div class="num">06</div><h3>Erros que travam a instalação</h3><p>Os pontos onde a maioria desiste — verificação do número, nome de exibição, pagamento — e como passar por cada um.</p></article>
+    </div>
+
+    <div class="bonus">
+      <h3>Você também recebe as fichas prontas</h3>
+      <ul>
+        <li><span class="check">✓</span><span><b>Ficha de barbearia</b> — preços, horários, agendamento e lembrete, pronta para adaptar.</span></li>
+        <li><span class="check">✓</span><span><b>Ficha de salão de beleza</b> — serviços, duração de cada um e confirmação de horário.</span></li>
+        <li><span class="check">✓</span><span><b>Ficha de loja</b> — catálogo, disponibilidade, entrega e link de compra.</span></li>
+        <li><span class="check">✓</span><span><b>Roteiro de mensagens de teste</b> — o que perguntar ao agente antes de abrir para os clientes.</span></li>
+      </ul>
+    </div>
+    <div class="cta-row-center">
+      <a class="btn" href="https://pay.hotmart.com/N109255187I" target="_top" rel="noopener noreferrer">Quero o e-book + as fichas prontas</a>
+      <p>De <s>R$ 47,00</s> por <b>R$ 19,90</b> no lançamento</p>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker">Antes de comprar</p>
+    <h2>Para quem é — e para quem não é</h2>
+    <div class="who-grid">
+      <div class="who">
+        <h3>É para você se…</h3>
+        <ul>
+          <li><span class="mark yes">✓</span>Você atende clientes pelo WhatsApp e perde mensagem por falta de tempo.</li>
+          <li><span class="mark yes">✓</span>Seu negócio vive de agendamento ou de responder preço e disponibilidade.</li>
+          <li><span class="mark yes">✓</span>Você quer instalar sozinho, seguindo um passo a passo, sem pagar mensalidade para ninguém montar.</li>
+          <li><span class="mark yes">✓</span>Você topa dedicar uma tarde para configurar e testar com calma.</li>
+        </ul>
+      </div>
+      <div class="who">
+        <h3>Não é para você se…</h3>
+        <ul>
+          <li><span class="mark no">✕</span>Você procura promessa de venda garantida. O agente responde rápido — quem vende é o seu negócio.</li>
+          <li><span class="mark no">✕</span>Você quer um atalho não oficial. O guia usa a rota oficial da Meta, justamente para não arriscar seu número.</li>
+          <li><span class="mark no">✕</span>Você não quer nenhum custo de operação. Plataforma e mensagens têm custo próprio, explicado no capítulo 2 antes de você gastar.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="offer" id="comprar">
+  <div class="wrap">
+    <div class="offer-grid">
+      <div>
+        <p class="kicker">A oferta</p>
+        <h2>Comece hoje pelo preço de um corte de cabelo</h2>
+        <p class="lead">Pense no horário que hoje fica vazio porque ninguém respondeu a tempo: é esse tipo de venda que o agente ajuda a não perder. E o conhecimento de instalar fica com você para sempre.</p>
+        <ul class="includes">
+          <li><span class="check">✓</span><span>E-book completo, do conceito ao agente no ar</span></li>
+          <li><span class="check">✓</span><span>Instalação na rota oficial, tela a tela</span></li>
+          <li><span class="check">✓</span><span>3 fichas prontas: barbearia, salão e loja</span></li>
+          <li><span class="check">✓</span><span>Roteiro de testes e os erros que travam</span></li>
+          <li><span class="check">✓</span><span>Leitura no celular, tablet ou computador</span></li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <div class="cover" aria-hidden="true">
+          <small>E-book prático</small>
+          <b>Agente de WhatsApp</b>
+          <span>para pequenos negócios<br>responder · agendar · lembrar</span>
+        </div>
+        <p class="from">De <s>R$ 47,00</s> por apenas</p>
+        <p class="price"><sup>R$</sup> 19,90</p>
+        <p class="once">pagamento único pelo e-book</p>
+        <a class="btn" href="https://pay.hotmart.com/N109255187I" target="_top" rel="noopener noreferrer">Quero o e-book agora</a>
+        <p class="fine">Produto digital, entregue após a confirmação do pagamento. Os custos de operação do agente (plataforma e mensagens da Meta) são à parte e estão detalhados no capítulo 2, para você decidir com a conta na mão.</p>
+        <div class="guarantee">
+          <span class="seal"><span><b>7</b>dias</span></span>
+          <p><b>Garantia de 7 dias.</b> Leia, aplique e, se não for para o seu negócio, peça o reembolso em até 7 dias. Sem burocracia.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">Dúvidas frequentes</p>
+    <h2>Perguntas de quem está pensando em instalar</h2>
+    <div class="faq">
+      <details>
+        <summary>Preciso saber programar?</summary>
+        <p>Não. Você não escreve código em nenhum momento. O trabalho é seguir o passo a passo de instalação e preencher a ficha do seu negócio — preços, horários e regras — que o e-book já entrega pronta para adaptar.</p>
+      </details>
+      <details>
+        <summary>O cliente precisa instalar algum aplicativo?</summary>
+        <p>Não. Para o cliente é o WhatsApp normal dele, conversando com o número da sua empresa como sempre fez. O agente trabalha por trás do seu número Business.</p>
+      </details>
+      <details>
+        <summary>E se eu quiser responder pessoalmente?</summary>
+        <p>Você continua vendo todas as conversas e pode assumir qualquer uma a qualquer momento. Quando você responde manualmente, o agente sai da frente naquela conversa.</p>
+      </details>
+      <details>
+        <summary>Quanto custa manter o agente funcionando?</summary>
+        <p>Além do e-book, existem os custos de operação: a plataforma oficial que conecta o WhatsApp à inteligência artificial e as mensagens da Meta — que inclui uma cota mensal gratuita por número antes de cobrar por mensagem. O capítulo 2 mostra a conta com valores, para você saber o custo do seu tamanho de negócio antes de contratar qualquer coisa.</p>
+      </details>
+      <details>
+        <summary>Serve para o meu tipo de negócio?</summary>
+        <p>Serve para qualquer negócio que atende pelo WhatsApp: barbearia, salão, loja, clínica, oficina, delivery, autônomos que agendam horário. As fichas prontas cobrem barbearia, salão e loja, e o capítulo 4 ensina a montar a ficha de qualquer outro ramo.</p>
+      </details>
+      <details>
+        <summary>E se eu comprar e não servir para mim?</summary>
+        <p>Você tem 7 dias de garantia. Se ler o guia e concluir que não é para o seu negócio, peça o reembolso dentro desse prazo e devolvemos o valor. O risco é nosso, não seu.</p>
+      </details>
+      <details>
+        <summary>É um curso em vídeo ou um e-book?</summary>
+        <p>É um e-book direto ao ponto, feito para ler e aplicar na mesma tarde, com o celular do lado. Sem aula longa, sem enrolação: cada capítulo termina com o passo feito.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="final" style="padding-top:0">
+  <div class="wrap">
+    <h2>Hoje à noite, alguém vai chamar no seu WhatsApp</h2>
+    <p class="lead">A pergunta é se vai ter alguém para responder. Instale o agente e deixe a conversa marcada na agenda quando você acordar.</p>
+    <a class="btn" href="https://pay.hotmart.com/N109255187I" target="_top" rel="noopener noreferrer">Quero o e-book por R$ 19,90</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Agente de WhatsApp para Pequenos Negócios — e-book prático</span>
+    <span>Produto digital · valores de operação conferidos na publicação do guia; confirme os preços atuais da Meta e da plataforma antes de contratar.</span>
+  </div>
+</footer>
+
+<div class="sticky-cta">
+  <div class="row">
+    <div class="p"><s>R$ 47,00</s><b>R$ 19,90</b></div>
+    <a class="btn" href="https://pay.hotmart.com/N109255187I" target="_top" rel="noopener noreferrer">Quero o e-book</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Hero chat animation */
+  var msgs = Array.prototype.slice.call(document.querySelectorAll("#heroChat .msg"));
+  var typing = document.getElementById("typing");
+  function playChat(){
+    msgs.forEach(function(m){ m.classList.remove("show"); });
+    var timers = [];
+    msgs.forEach(function(m, i){
+      var delay = parseInt(m.getAttribute("data-delay"), 10) || 0;
+      if (m.classList.contains("out")) {
+        timers.push(setTimeout(function(){ typing.classList.add("on"); }, Math.max(delay - 700, 0)));
+      }
+      timers.push(setTimeout(function(){
+        typing.classList.remove("on");
+        m.classList.add("show");
+      }, delay));
+    });
+    timers.push(setTimeout(playChat, 8200));
+  }
+  if (reduced) {
+    msgs.forEach(function(m){ m.classList.add("show"); });
+  } else {
+    playChat();
+  }
+
+  /* Niche examples */
+  var niches = {
+    barbearia: {
+      chat: [
+        ["in","Boa noite! Tem horário amanhã pra barba e cabelo?","21:47"],
+        ["out","Boa noite! Cabelo + barba sai por R$ 55 e leva uns 50 min. Amanhã tenho 10h e 16h livres. Qual prefere?","21:47"],
+        ["in","16h fechou","21:48"],
+        ["out","Agendado! Amanhã às 16h, cabelo + barba. Te lembro 1 hora antes. 💈","21:48"]
+      ],
+      title: "A ficha da barbearia",
+      intro: "O que o agente sabe antes de responder a primeira mensagem:",
+      ficha: [
+        ["Serviços e preços","Corte R$ 35 · Barba R$ 25 · Combo R$ 55"],
+        ["Horários","Seg a sáb, 9h às 19h · agenda com horários livres do dia"],
+        ["Regra de ouro","Nunca promete horário sem confirmar na agenda"],
+        ["Quando chama você","Reclamação, pedido fora do cardápio ou cliente pedindo o dono"]
+      ]
+    },
+    salao: {
+      chat: [
+        ["in","Oi! Quanto custa escova e hidratação?","14:02"],
+        ["out","Oi! Escova + hidratação sai por R$ 90 e leva cerca de 1h30. Hoje tenho 15h30 livre, ou amanhã às 10h. Quer que eu reserve?","14:02"],
+        ["in","Hoje 15h30 🙏","14:03"],
+        ["out","Reservado! Hoje às 15h30. Chega uns 5 minutinhos antes, tá? Te mando lembrete. 💇‍♀️","14:03"]
+      ],
+      title: "A ficha do salão",
+      intro: "O que o agente sabe antes de responder a primeira mensagem:",
+      ficha: [
+        ["Serviços e preços","Escova R$ 60 · Hidratação R$ 45 · Combo R$ 90"],
+        ["Duração de cada um","Para não marcar dois clientes no mesmo horário"],
+        ["Regra de ouro","Confirma o horário na véspera e avisa sobre atraso"],
+        ["Quando chama você","Avaliação de cabelo, química e qualquer dúvida técnica"]
+      ]
+    },
+    loja: {
+      chat: [
+        ["in","Tem capa pro Galaxy A17?","19:26"],
+        ["out","Temos sim! O kit capa anti-impacto + película 3D do A17 sai por R$ 29,90. Quer que eu te mande o link para comprar?","19:26"],
+        ["in","Manda aí","19:27"],
+        ["out","Aqui está 👇 Qualquer dúvida de compatibilidade, me chama por aqui mesmo.","19:27"]
+      ],
+      title: "A ficha da loja",
+      intro: "O que o agente sabe antes de responder a primeira mensagem:",
+      ficha: [
+        ["Catálogo","Modelos atendidos, o que tem em estoque e preço de cada kit"],
+        ["Compatibilidade","Qual capa serve em qual aparelho, sem chute"],
+        ["Regra de ouro","Só oferece o que está em estoque; sem estoque, avisa e oferece alternativa"],
+        ["Quando chama você","Troca, defeito e negociação fora do preço da tabela"]
+      ]
+    }
+  };
+
+  var chatEl = document.getElementById("nicheChat");
+  var titleEl = document.getElementById("fichaTitle");
+  var introEl = document.getElementById("fichaIntro");
+  var listEl = document.getElementById("fichaList");
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+
+  function renderNiche(key){
+    var n = niches[key];
+    chatEl.innerHTML = "";
+    n.chat.forEach(function(line){
+      var d = document.createElement("div");
+      d.className = "msg " + line[0];
+      d.textContent = line[1];
+      var t = document.createElement("time");
+      t.textContent = line[2] + (line[0] === "out" ? " ✓✓" : "");
+      d.appendChild(t);
+      chatEl.appendChild(d);
+    });
+    titleEl.textContent = n.title;
+    introEl.textContent = n.intro;
+    listEl.innerHTML = "";
+    n.ficha.forEach(function(row){
+      var li = document.createElement("li");
+      var b = document.createElement("b");
+      b.textContent = row[0];
+      var s = document.createElement("span");
+      s.textContent = row[1];
+      li.appendChild(b); li.appendChild(s);
+      listEl.appendChild(li);
+    });
+    tabs.forEach(function(tab){
+      tab.setAttribute("aria-selected", tab.getAttribute("data-niche") === key ? "true" : "false");
+    });
+  }
+  tabs.forEach(function(tab){
+    tab.addEventListener("click", function(){ renderNiche(tab.getAttribute("data-niche")); });
+  });
+  renderNiche("barbearia");
+})();
+</script>
+</body>
+</html>
